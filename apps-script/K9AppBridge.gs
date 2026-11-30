@@ -486,7 +486,8 @@ function applyOps_(ss, ops, who, opId, opHash) {
         try {
           const x = undo[u];
           x.range.setNumberFormats(x.formats);
-          x.range.setValues(x.values.map(function (row, r) { return row.map(function (v, c) { return x.formulas[r][c] || v; }); }));
+          // text goes back as text: without the apostrophe, Sheets would turn "03" or a microchip into a number
+          x.range.setValues(x.values.map(function (row, r) { return row.map(function (v, c) { return x.formulas[r][c] || (typeof v === 'string' && v !== '' && x.formats[r][c] !== '@' ? "'" + v : v); }); }));
         } catch (e2) { restored = false; }
       }
       SpreadsheetApp.flush();
