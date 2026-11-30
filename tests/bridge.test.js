@@ -345,6 +345,31 @@ test('if Sheets refuses part of a save, everything already written is put back',
   assert.equal(ss.getSheetByName('App Change Log'), null, 'nothing was logged as saved');
 });
 
+test('undoing a refused save keeps text that looks like a number or date as text', () => {
+  const { ss, ab } = fixture();
+  // General-format cells holding text, as when typed with an apostrophe: a kennel number with a leading zero,
+  // a microchip, a date-like note and a remark that starts with "="
+  ab.cell(2, 11).v = '03';
+  ab.cell(3, 2).v = '999000000000102'; delete ab.cell(3, 2).fmt;
+  ab.cell(2, 13).v = '12/03';
+  ab.cell(3, 13).v = '=not a formula';
+  ab.cell(4, 13).rule = { type: 'NUMBER_GREATER_THAN', values: [100], allowInvalid: false }; // a rule the bridge doesn't pre-check
+  const b = loadBridge(ss);
+  const res = b.post({ action: 'batch', ops: [
+    { tab: 'All Breeds', mode: 'edit', row: 2, changes: [{ h: 'Kennel No.', k: 0, v: '04', kind: 'text' }, { h: 'Remarks', k: 0, v: 'x', kind: 'long' }], expect: [] },
+    { tab: 'All Breeds', mode: 'edit', row: 3, changes: [{ h: 'Microchip No.', k: 0, v: '999000000000199', kind: 'chip' }, { h: 'Remarks', k: 0, v: 'y', kind: 'long' }], expect: [] },
+    { tab: 'All Breeds', mode: 'edit', row: 4, changes: [{ h: 'Remarks', k: 0, v: 'refused', kind: 'long' }], expect: [] },
+  ] });
+  assert.equal(res.error, 'refused');
+  assert.equal(res.rolledBack, true);
+  assert.equal(ab.peek(2, 11).v, '03', 'the kennel number is still the text 03');
+  assert.equal(ab.peek(3, 2).v, '999000000000102', 'the microchip is still text');
+  assert.equal(ab.peek(3, 2).fmt === undefined || ab.peek(3, 2).fmt === 'General', true, 'its format is put back too');
+  assert.equal(ab.peek(2, 13).v, '12/03', 'a date-like note is not turned into a date');
+  assert.equal(ab.peek(3, 13).v, '=not a formula', 'text starting with = is not turned into a formula');
+  assert.ok(!ab.peek(3, 13).f);
+});
+
 test('a stray formula in a data column is not copied into new rows, and the value is still saved', () => {
   const { ss, vac } = fixture();
   vac.cell(2, 10).f = '=HYPERLINK("https://example.com","C-1")';
