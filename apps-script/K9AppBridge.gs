@@ -805,6 +805,7 @@ function photoUpload_(ss, p, who) {
       for (let i = 0; i < keys.length; i++) if (String(keys[i][0]).trim() === key) { row = i + 2; break; }
     }
     if (!row) row = last + 1;
+    if (row > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 100);
     sh.getRange(row, 1, 1, 4).setValues([[key, file.getId(), stamp, who]]);
     appendLog_(ss, [[stamp, who, 'Photo', PHOTO_TAB, row, String(p.dogName || key), 'Photo', '', file.getName()]]);
   } finally {
