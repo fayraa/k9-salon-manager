@@ -7,6 +7,7 @@ function needBridge(what, min = NEED_BRIDGE) {
   return true;
 }
 function openBulk(tab) {
+  syncToday();
   if (!S.db) return;
   if (needBridge('Logging for many dogs')) return;
   const tabs = bulkTabs();
