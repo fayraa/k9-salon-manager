@@ -96,6 +96,7 @@ function reportMonthly() {
   <p class="muted small">${R.extra.map(([l, n]) => `${esc(l)}: <b>${n}</b>`).join(' · ')}</p>`;
 }
 function markSubmitted() {
+  syncToday();
   const key = S.reportMonth || defaultMonth();
   openForm({ tab: 'AVS Submissions', mode: 'new', preset: { values: { 'Month': monthLabel(key), 'Date Submitted': isoD(TODAY), 'Submitted By': S.prefs.who || '', 'Attachments': `Monthly report ${monthLabel(key)} (PDF)` } } });
 }

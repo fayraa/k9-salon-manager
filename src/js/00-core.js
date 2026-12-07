@@ -5,8 +5,15 @@ const NEED_BRIDGE = 2;   // the app needs at least this bridge version
 const BRIDGE_LATEST = 4; // the newest bridge: older ones still work, the app suggests updating
 const DOC_BRIDGE = 4;    // documents need this bridge version
 const EPOCH = Date.UTC(1899, 11, 30);
-const NOW = new Date();
-const TODAY = new Date(Date.UTC(NOW.getFullYear(), NOW.getMonth(), NOW.getDate()));
+const dayStart = n => new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
+let TODAY = dayStart(new Date());
+/** Moves TODAY on when the date has changed since it was set (the app left open overnight). True if it moved. */
+function syncToday() {
+  const t = dayStart(new Date());
+  if (t.getTime() === TODAY.getTime()) return false;
+  TODAY = t;
+  return true;
+}
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage off */ } },
