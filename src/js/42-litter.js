@@ -7,6 +7,7 @@ function sourceForBredHere() {
   return 'Bred in-house';
 }
 function openLitter(damChip) {
+  syncToday();
   if (!S.db) return;
   if (needBridge('Recording a litter')) return;
   if (!S.db[LITTER_TAB]) { toast(`The sheet has no “${LITTER_TAB}” tab.`, true); return; }

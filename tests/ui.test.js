@@ -66,8 +66,9 @@ function stub(opts) {
   })();`;
 }
 async function openApp(opts = {}) {
-  const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1360, height: 900 } });
+  const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1360, height: 900 }, timezoneId: opts.timezoneId });
   const page = await ctx.newPage();
+  if (opts.clock) await page.clock.install({ time: opts.clock });
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
@@ -981,6 +982,30 @@ test('documents: a list the bridge couldn’t read is reported, and nothing on t
   assert.equal(await page.evaluate(() => window.__k9.pruneKeep), undefined, 'local copies are kept');
   await openDogDrawer(page, 'Luna');
   assert.match(await page.textContent('section[aria-labelledby="dr-docs"]'), /couldn’t be read/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('left open past midnight, new records get the new day’s date', async () => {
+  const { page, errors, ctx } = await openApp({ timezoneId: 'Asia/Singapore', clock: new Date('2026-12-07T23:58:00+08:00') });
+  const dateOf = async () => {
+    await page.click('.nav button[data-view="dogs"]');
+    await page.fill('#dog-q', 'Pepper');
+    await page.click('#dog-table tbody tr');
+    await page.click('.drawer [data-tab="Daily Health Monitoring"]');
+    await page.waitForSelector('form.mcard');
+    const v = await page.locator('form.mcard label:has-text("Date") + input').first().inputValue();
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('form.mcard', { state: 'detached' });
+    await page.keyboard.press('Escape');
+    return v;
+  };
+  assert.equal(await dateOf(), '2026-12-07');
+  await page.clock.fastForward('05:00'); // 00:03 the next morning
+  assert.equal(await dateOf(), '2026-12-08', 'a form opened after midnight starts on the new day');
+  await page.click('.nav button[data-view="home"]');
+  await page.clock.fastForward('02:00'); // the 2-minute refresh
+  await page.waitForFunction(() => /Tuesday 8 December/.test(document.querySelector('.hello').textContent));
   assert.deepEqual(errors, []);
   await ctx.close();
 });

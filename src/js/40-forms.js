@@ -107,6 +107,7 @@ function requiredCols(t, cols) {
   return req;
 }
 function openForm({ tab, mode, row, preset = {} }) {
+  syncToday(); // a new record gets today's date, even if the app was opened yesterday
   const t = S.db && S.db[tab];
   if (!t) { toast(`The sheet has no “${tab}” tab.`, true); return; }
   const L = LOG[tab] || { tab, noun: 'dog', label: tab };
@@ -206,6 +207,7 @@ function dateAdd(btn) {
   const f = $('#' + btn.dataset.for, o.el); if (!f) return;
   if (o.job) o.job.dirty = true;
   if (btn.dataset.clear) { f.value = ''; f.dispatchEvent(new Event('change', { bubbles: true })); return; }
+  syncToday();
   let base = TODAY;
   if (o.job && S.db[o.job.tab]) {
     const t = S.db[o.job.tab];

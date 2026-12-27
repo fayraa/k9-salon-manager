@@ -245,6 +245,20 @@ test('photos upload into Drive, are indexed, and only indexed files can be fetch
   assert.equal(ss.getSheetByName('App Photos').getLastRow(), 2);
 });
 
+test('a photo for a new dog grows the photo list when it is full', () => {
+  const { ss } = fixture();
+  const b = loadBridge(ss);
+  const data = Buffer.from('fake-jpeg-bytes').toString('base64');
+  assert.equal(b.post({ action: 'photo_upload', dogKey: '999000000000101', mime: 'image/jpeg', data }).ok, true);
+  const tab = ss.getSheetByName('App Photos');
+  tab.maxRows = tab.getLastRow(); // every row used
+  const up = b.post({ action: 'photo_upload', dogKey: '999000000000102', mime: 'image/jpeg', data });
+  assert.equal(up.ok, true);
+  assert.equal(tab.getLastRow(), 3);
+  assert.ok(tab.maxRows > 3);
+  assert.equal(b.post({ action: 'read', tabs: [] }).photos['999000000000102'].id, up.id);
+});
+
 test('the change log read is limited to the latest rows', () => {
   const { ss } = fixture();
   const b = loadBridge(ss);

@@ -119,12 +119,13 @@ function applyDb(db, at) {
   const first = !S.db;
   S.db = db;
   S.conn = { state: 'live', code: '', msg: '', at };
+  const newDay = syncToday() && !first; // left open past midnight: due dates, ages and the overdue list move on too
   rebuild();
   const active = document.activeElement;
   const typing = active && $('#view').contains(active) && /INPUT|SELECT|TEXTAREA/.test(active.tagName);
   if (typing) { renderNav(); renderSync(); renderTop(); renderBanners(); afterViewRender(); refreshDrawer(); }
   else renderAll();
-  if (first) { dailyNotice(); newsAfterUpdate(); }
+  if (first) { dailyNotice(); newsAfterUpdate(); } else if (newDay) dailyNotice();
 }
 function dailyNotice() {
   if (WEB || !S.prefs.notify || store.get('k9.notified') === isoD(TODAY)) return; // phones get the daily email instead
