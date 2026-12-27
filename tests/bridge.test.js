@@ -39,7 +39,7 @@ test('rejects a wrong key and unknown actions', () => {
   assert.equal(b.post({ action: 'dance' }).error, 'bad_action');
   const ping = b.post({ action: 'ping' });
   assert.equal(ping.ok, true);
-  assert.equal(ping.version, 4);
+  assert.equal(ping.version, 5);
 });
 
 test('read returns rows, formula columns, default settings and no photos', () => {
@@ -459,7 +459,7 @@ test('read sends each column’s dropdown and tick-box rules, and leaves out ver
   lit.cell(2, 15).rule = { type: 'VALUE_IN_LIST', values: ['Kept', 'Sold'] }; // a tab with headers only
   const b = loadBridge(ss);
   const r = b.post({ action: 'read', tabs: ['All Breeds', 'Mating Records', 'Puppies Bred In-House'] });
-  assert.equal(r.version, 4);
+  assert.equal(r.version, 5);
   const rules = r.tabs['All Breeds'].rules;
   assert.deepEqual(rules[8], { list: STER, strict: true });
   assert.deepEqual(rules[11].list, ['Active', 'Retired', 'Adopted', 'Sold', 'Deceased'], 'trimmed, without repeats');

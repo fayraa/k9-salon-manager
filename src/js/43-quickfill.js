@@ -76,7 +76,7 @@ function openQuickFill(opts = {}) {
         <div class="field"><label for="qf-which">Which dogs</label><select class="sel" id="qf-which"></select></div>
         <div class="field"><label for="qf-q">Find a dog in the list</label><input class="inp" id="qf-q" placeholder="Name, ID or microchip" autocomplete="off"></div>
       </div>
-      ${S.bridgeVersion < BRIDGE_LATEST ? `<p class="note">${icon('info')}<span>Your bridge script doesn’t share the sheet’s dropdown lists yet, so a choice here may not match your sheet and Google will refuse it. <button type="button" class="linkbtn" data-action="bridge-help">Update the bridge</button></span></p>` : ''}
+      ${S.bridgeVersion < 3 ? `<p class="note">${icon('info')}<span>Your bridge script doesn’t share the sheet’s dropdown lists yet, so a choice here may not match your sheet and Google will refuse it. <button type="button" class="linkbtn" data-action="bridge-help">Update the bridge</button></span></p>` : ''}
       <div class="qf-fills" id="qf-fills"></div>
       <div id="qf-table"></div>
     </fieldset>`,

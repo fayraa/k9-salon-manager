@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.2
+
+**Fixed**
+- If the app was left open overnight, new records started on yesterday's date. They now start on today's date, and due dates, ages and the overdue list move on to the new day too.
+- When Google Sheets refused a save and the app put the old details back, some text could change, such as kennel number 03 becoming 3. It now goes back exactly as it was.
+- Adding a photo for a new dog failed once the photo list was full, after about 1,000 dogs. The list now grows by itself.
+
+**Security**
+- Updated Electron, which the Windows app is built on, to its latest version.
+
+**Needs the bridge update**: the fixes for refused saves and photos need version 5 of the bridge script. The app shows how to update it. Everything else works without it.
+
 ## 1.5.1
 
 **Changed**

@@ -215,7 +215,9 @@ function bridgeNews() {
   if (v < NEED_BRIDGE) parts.push('bulk logging, litters, dog photos, reminder emails, change history and shared settings');
   if (v < DOC_BRIDGE) parts.push('documents for each dog (photos and PDFs of records and import papers)');
   if (v < 3) parts.push('your sheet’s dropdown lists in the app');
-  return parts.length ? `The update adds ${parts.join(', and ')}.` : 'It’s up to date.';
+  const out = parts.length ? [`The update adds ${parts.join(', and ')}.`] : [];
+  if (v < BRIDGE_LATEST) out.push(`It ${out.length ? 'also ' : ''}fixes text such as kennel number 03 changing when Google Sheets refuses a save, and photos failing once the photo list is full.`);
+  return out.join(' ') || 'It’s up to date.';
 }
 function openBridgeHelp() {
   if (WEB) {

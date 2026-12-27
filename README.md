@@ -90,7 +90,7 @@ in your Apps Script project, run `setupAppBridge` once to approve any new permis
 Bridge version 2 adds: saving many rows at once, animal IDs given by the sheet, an **App Change Log** tab,
 an **App Photos** tab (hidden) with photos in a **K-9 Salon Dog Photos** Drive folder, shared settings,
 and the daily reminder email. Version 3 also sends the sheet's dropdown lists, so the app offers the same choices. Version 4 adds documents:
-files in a **K-9 Salon Dog Documents** Drive folder, listed in a hidden **App Documents** tab.
+files in a **K-9 Salon Dog Documents** Drive folder, listed in a hidden **App Documents** tab. Version 5 fixes undoing a refused save, and adding photos when the photo list is full.
 
 ## For developers
 See [CLAUDE.md](CLAUDE.md) for the layout, commands and rules. In short:

@@ -1,5 +1,5 @@
 /**
- * K-9 Salon App Bridge (version 4)
+ * K-9 Salon App Bridge (version 5)
  * Lets the K-9 Salon Manager desktop app read and save your kennel records sheet.
  * This script runs in your own Google account. It does not touch your Pet Tools script.
  *
@@ -23,7 +23,7 @@
  */
 
 const SPREADSHEET_ID = '__SHEET_ID__';
-const BRIDGE_VERSION = 4;
+const BRIDGE_VERSION = 5;
 const CHANGE_TAB = 'App Change Log';
 const CHANGE_HEADERS = ['Time', 'Person', 'Action', 'Tab', 'Row', 'Dog', 'Field', 'Before', 'After'];
 const CHANGE_LOG_LIMIT = 400;

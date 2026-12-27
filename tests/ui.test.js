@@ -540,7 +540,7 @@ test('quick fill: licence numbers typed down the list save as one checked batch'
 });
 
 test('quick fill offers the sheet’s dropdown choices and fills only the blank boxes', async () => {
-  const { page, errors, ctx, calls } = await openApp({ version: 4 });
+  const { page, errors, ctx, calls } = await openApp({ version: 5 });
   assert.equal(await page.locator('.banner.soft').count(), 0, 'no bridge notice on the newest bridge');
   await page.click('.nav button[data-view="dogs"]');
   await page.click('#top-act [data-action="quick-fill"]');
@@ -982,6 +982,19 @@ test('documents: a list the bridge couldn’t read is reported, and nothing on t
   assert.equal(await page.evaluate(() => window.__k9.pruneKeep), undefined, 'local copies are kept');
   await openDogDrawer(page, 'Luna');
   assert.match(await page.textContent('section[aria-labelledby="dr-docs"]'), /couldn’t be read/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('a version 4 bridge is offered the update, and Quick fill doesn’t say its dropdown lists are missing', async () => {
+  const { page, errors, ctx } = await openApp({ version: 4 });
+  const banner = await page.locator('.banner', { hasText: 'A bridge update is ready' }).textContent();
+  assert.match(banner, /It fixes text such as/);
+  assert.doesNotMatch(banner, /The update adds/);
+  await page.click('.nav button[data-view="dogs"]');
+  await page.click('#top-act [data-action="quick-fill"]');
+  await page.waitForSelector('#qf-what');
+  assert.doesNotMatch(await page.textContent('#qf-fs'), /doesn’t share the sheet’s dropdown lists/);
   assert.deepEqual(errors, []);
   await ctx.close();
 });

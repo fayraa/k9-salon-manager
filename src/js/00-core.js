@@ -2,7 +2,7 @@
 const MASTER = 'All Breeds';
 const CHANGE_TAB = 'App Change Log';
 const NEED_BRIDGE = 2;   // the app needs at least this bridge version
-const BRIDGE_LATEST = 4; // the newest bridge: older ones still work, the app suggests updating
+const BRIDGE_LATEST = 5; // the newest bridge: older ones still work, the app suggests updating
 const DOC_BRIDGE = 4;    // documents need this bridge version
 const EPOCH = Date.UTC(1899, 11, 30);
 const dayStart = n => new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
